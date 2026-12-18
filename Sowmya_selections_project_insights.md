@@ -1,25 +1,25 @@
 # Key Findings — Customer Fabric Purchase Analysis
 
 ## Overview
-- Total unique customers: 4240 (by phone number)
-- Data spans: December – May (6 months)
-- Most active month: December with 261 purchase records
+- Total unique customers: 6667
+- Data spans: January – November (11 months)
+- Most active month: January with 1107 purchase records
 
 ## 1. Monthly Demand Trend
 Customer count by month (chronological, Dec → May):
 
 | Month | Customer Count |
 |---|---|
-| December | 1013 |
 | January | 1003 |
 | February | 607 |
 | March | 488 |
 | April | 385 |
 | May | 385 |
 
+
 ## 2. Repeat Customer Behavior
-- **9.37%** of customers purchased in more than one month
-- Of those repeat customers, 326 tended to buy the same fabric again.
+- **13%** of customers purchased in more than one month
+- Of those repeat customers, 996 tended to buy the same fabric again.
 
 ## 3. Fabric Popularity
 - Most requested fabric overall: Black kota
