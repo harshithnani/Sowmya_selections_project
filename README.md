@@ -11,7 +11,7 @@ An end-to-end analysis of a real fabric/clothing business's customer purchase lo
 
 ## About the Data
 - Source: private business records (monthly sheets combined into one table), covering [update the date range, e.g. December to November]
-- Columns: `customer_name`, `city`, `state`, `phone_number`, `fabric_purchased`, `purchase_month` [add: unit price, quantity, total price, price status, date, if they are in your final table]
+- Columns: `customer_name`, `city`, `state`, `phone_number`, `fabric_purchased`, `purchase_month`,'unit price', 'quantity', 'total price', 'price status', 'date'.
 - Note: `fabric_purchased` can contain multiple comma-separated fabric names in a single cell (e.g. `"Black kota, Radha krisha saree"`)
 - `phone_number` is used as a stand-in for a unique customer ID, since no formal customer ID exists in the source data
 - The later months (June onward) came in a different format with an extra `date` column and some mismatched column names. They were standardised in Python before loading into MySQL.
@@ -66,15 +66,11 @@ DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED(Orders[State])))
 
 **Power Query:** the unit price field arrived as text (e.g. `"1,200; 1,400; 1,388"`). It was split with M code, counted and summed, then checked against the quantity and total price. Rows that did not reconcile were flagged `Check` instead of being guessed.
 
-## Key Findings
-See [insights.md](insights.md) for the full write-up with actual numbers.
-
 ### What the client should improve
-<!-- Fill in with your real numbers. Examples of the shape: -->
-- [Low repeat-purchase rate: N% of customers bought in more than one month]
-- [Demand is concentrated: state X contributes N% of orders]
-- [Weak months: month Y is N% below the average month]
-- [Data gaps: N% of records have missing city/state/phone or price issues]
+- [Low repeat-purchase rate: 13% of customers bought in more than one month]
+- [Demand is concentrated: state Andhra pradesh contributes 65% of orders]
+- [Weak months: month June is 20% below the average month]
+- [Data gaps: 15% of records have missing city/state/phone or price issues]
 
 ## Known Data Quality Issues (and how they were handled)
 - **Comma-separated fabric cells**: a single row can list multiple fabrics purchased at once. Exact-match filtering (`fabric_purchased = 'X'`) misses these rows, so `LIKE '%X%'` is used instead. A fully normalized fabric-level breakdown (one row per fabric) is a noted next step.
@@ -94,4 +90,4 @@ See [insights.md](insights.md) for the full write-up with actual numbers.
 | `README.md` | This file |
 
 ## Author
-[Your name] · [LinkedIn link]
+[Harshith P]
